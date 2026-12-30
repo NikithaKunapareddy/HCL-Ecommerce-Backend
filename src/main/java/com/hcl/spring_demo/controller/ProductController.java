@@ -5,6 +5,9 @@ import com.hcl.spring_demo.exception.ProductNotFoundException;
 import com.hcl.spring_demo.model.Product;
 import com.hcl.spring_demo.model.Rating;
 import com.hcl.spring_demo.repository.ProductRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -17,6 +20,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Set;
 
+
+
+
+@Tag(
+        name= "Hcl e-commerce",
+        description = "API FOR MANAGING ........"
+)
 @RestController
 @CrossOrigin(origins = "*")
 @RequestMapping("/products")
@@ -46,6 +56,14 @@ public class ProductController {
     }
 
     // Read all products
+    @Operation(
+            summary = "to get the all products",
+            description = "fetches all products .. avail........."
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "products retrieved done...."
+    )
     @GetMapping
     public List<Product> findAll() {
         return productRepository.findAll(Sort.by(Sort.Direction.ASC, "id"));
