@@ -43,6 +43,14 @@ public class ProductController {
     }
 
     // Create product
+    @Operation(
+            summary = "Create a product",
+            description = "Creates and saves a new product"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Product created successfully"
+    )
     @PostMapping
     public ResponseEntity<Product> save(@Valid @RequestBody Product product) {
         if (product.getId() != null) {
@@ -70,6 +78,14 @@ public class ProductController {
     }
 
     // Read all products with pagination and sorting
+    @Operation(
+            summary = "Get products with pagination",
+            description = "Fetches products page by page with sorting support"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Paginated products retrieved successfully"
+    )
     @GetMapping("/page")
     public Page<Product> findAllPaginated(
             @RequestParam(defaultValue = "0") int page,
@@ -81,6 +97,14 @@ public class ProductController {
     }
 
     // Read product by ID
+    @Operation(
+            summary = "Get product by ID",
+            description = "Fetches a single product by its ID"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Product retrieved successfully"
+    )
     @GetMapping("/{id}")
     public Product getProductById(@PathVariable Integer id) {
         return productRepository.findById(id)
@@ -88,6 +112,14 @@ public class ProductController {
     }
 
     // Update product (full update)
+    @Operation(
+            summary = "Update a product",
+            description = "Updates all fields of an existing product by ID"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Product updated successfully"
+    )
     @PutMapping("/{id}")
     public Product updateProduct(@PathVariable Integer id, @Valid @RequestBody Product product) {
         Product existingProduct = productRepository.findById(id)
@@ -103,6 +135,14 @@ public class ProductController {
     }
 
     // Delete product by ID
+    @Operation(
+            summary = "Delete a product",
+            description = "Deletes an existing product by its ID"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Product deleted successfully"
+    )
     @DeleteMapping("/{id}")
     public String deleteProductById(@PathVariable Integer id) {
         Product existingProduct = productRepository.findById(id)
@@ -113,6 +153,14 @@ public class ProductController {
     }
 
     // Partially update product
+    @Operation(
+            summary = "Partially update a product",
+            description = "Updates only the provided fields of an existing product by ID"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Product patched successfully"
+    )
     @PatchMapping("/{id}")
     public Product patchProduct(@PathVariable Integer id, @RequestBody Product product) {
         Product existingProduct = productRepository.findById(id)
@@ -178,24 +226,56 @@ public class ProductController {
     }
 
     // List all distinct categories
+    @Operation(
+            summary = "Get all categories",
+            description = "Fetches all distinct product categories"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Categories retrieved successfully"
+    )
     @GetMapping("/categories")
     public List<String> getAllCategories() {
         return productRepository.findAllCategories();
     }
 
     // Search by exact title
+    @Operation(
+            summary = "Search product by exact title",
+            description = "Finds products matching the exact title"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Matching products retrieved successfully"
+    )
     @GetMapping("/search")
     public List<Product> searchProductByTitle(@RequestParam String title) {
         return productRepository.findByTitle(title);
     }
 
     // Search by title contains (case-insensitive)
+    @Operation(
+            summary = "Search products by title keyword",
+            description = "Finds products whose title contains the given keyword (case-insensitive)"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Matching products retrieved successfully"
+    )
     @GetMapping("/search/contains")
     public List<Product> findAllByTitleContainingIgnoreCase(@RequestParam String title) {
         return productRepository.findByTitleContainingIgnoreCase(title);
     }
 
     // Paginated search by title contains
+    @Operation(
+            summary = "Search products by title keyword with pagination",
+            description = "Finds products containing the title keyword page by page with sorting"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Paginated matching products retrieved successfully"
+    )
     @GetMapping("/search/contains/page")
     public Page<Product> findAllByTitleContainingIgnoreCasePaginated(
             @RequestParam String title,
@@ -208,12 +288,28 @@ public class ProductController {
     }
 
     // Search by category
+    @Operation(
+            summary = "Search products by category",
+            description = "Finds products belonging to the given category (case-insensitive)"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Category products retrieved successfully"
+    )
     @GetMapping("/search/category")
     public List<Product> searchProductByCategory(@RequestParam String category) {
         return productRepository.findByCategoryIgnoreCase(category);
     }
 
     // Paginated search by category
+    @Operation(
+            summary = "Search products by category with pagination",
+            description = "Finds products in the given category page by page with sorting"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Paginated category products retrieved successfully"
+    )
     @GetMapping("/search/category/page")
     public Page<Product> searchProductByCategoryPaginated(
             @RequestParam String category,
@@ -226,6 +322,14 @@ public class ProductController {
     }
 
     // Search by exact price
+    @Operation(
+            summary = "Search products by exact price",
+            description = "Finds products matching the exact price"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Matching products retrieved successfully"
+    )
     @GetMapping("/search/price")
     public List<Product> searchProductByPrice(@RequestParam Double price) {
         if (price < 0) {
@@ -235,6 +339,14 @@ public class ProductController {
     }
 
     // Search by price range
+    @Operation(
+            summary = "Search products by price range",
+            description = "Finds products priced between min and max"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Matching products retrieved successfully"
+    )
     @GetMapping("/search/price-range")
     public List<Product> searchProductByPriceRange(
             @RequestParam Double min,
@@ -249,6 +361,14 @@ public class ProductController {
     }
 
     // Search by title and price
+    @Operation(
+            summary = "Search products by title and price",
+            description = "Finds products matching both title and price"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Matching products retrieved successfully"
+    )
     @GetMapping("/search/title-and-price")
     public List<Product> searchProductByTitleAndPrice(
             @RequestParam String title,

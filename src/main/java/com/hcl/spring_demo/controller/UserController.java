@@ -2,6 +2,8 @@ package com.hcl.spring_demo.controller;
 
 
 import com.hcl.spring_demo.dto.RegisterRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +24,14 @@ public class UserController {
         this.userService = userService;
     }
 
+    @Operation(
+            summary = "Register a new user",
+            description = "Creates a new user account with a hashed password"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "User registered successfully"
+    )
     @PostMapping("/register")
     public ResponseEntity<User> register(@Valid @RequestBody RegisterRequest request) {
 
